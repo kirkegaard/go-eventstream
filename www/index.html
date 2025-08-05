@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Document</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #111;
+      color: #fff;
+    }
+    .container {
+      width: 100%;
+      height: 100vh; 
+      height: 100dvh;
+      height: var(--dvh, 100vh); 
+      display: flex;
+      flex-direction: column;
+      padding: 1rem;
+    }
+    .messages {
+      display:flex;
+      flex-direction: column-reverse;
+      flex: 1;
+      overflow-y: auto;
+      margin: 1rem 0;
+    }
+    .message {
+      display: flex;
+      flex-direction: column;
+      margin: 1rem 0;
+      .header {
+        font-size: 0.8rem;
+      }
+      .body {
+        width: fit-content;
+        max-width: 800px;
+        margin-top: 0.5rem;
+        padding: 1rem;
+        border-radius: 2rem;
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      &.me {
+        align-items: flex-end;
+        .header {
+          display:none;
+        }
+        .body {
+          background-color: rgba(0, 123, 255, 0.2);
+        }
+      }
+    }
+
+    .system-message {
+      display: flex;
+      align-items: center;
+      margin: 1rem 0;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.6);
+      text-align: center;
+    }
+    
+    .system-message::before,
+    .system-message::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.3);
+      margin: 0 1rem;
+    }
+    
+    .system-text {
+      white-space: nowrap;
+    }
+
+    .user-entry-container {
+      width: 100%;
+      height: 100vh; 
+      height: 100dvh; 
+      height: var(--dvh, 100vh);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #111;
+    }
+
+    .user-entry-card {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 2rem;
+      border-radius: 1rem;
+      text-align: center;
+      min-width: 300px;
+    }
+
+    .user-entry-card h2 {
+      margin-bottom: 1.5rem;
+      color: #fff;
+    }
+
+
+
+    .input-group {
+      display: flex;
+
+      > * {
+        padding: 1rem;
+        border: none;
+        border-radius: 1rem;
+        transition: background-color 0.3s ease-out;
+      }
+      > *:first-child {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+      > *:last-child {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+      }
+
+      input {
+        flex: 1;
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+      input:focus {
+        outline: none;
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      button {
+        background-color: #007bff;
+        color: #fff;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+    }
+
+
+  </style>
+</head>
+<body>
+  <div id="user-entry" class="user-entry-container">
+    <div class="user-entry-card">
+      <h2>Join Chat</h2>
+      <div class="input-group">
+        <input type="text" id="user-input" placeholder="Enter your username" maxlength="20">
+        <button id="join-button">Join</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="chat-container" class="container" style="display: none;">
+    <div class="messages">
+    </div>
+    <div class="input">
+      <div class="input-group">
+        <input type="text" class="message-input" placeholder="Type your message here...">
+        <button class="send-button">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <template id="user-joined-template">
+    <div class="system-message">
+      <span class="system-text">
+        <span class="user-name"></span> joined
+      </span>
+    </div>
+  </template>
+
+  <template id="user-left-template">
+    <div class="system-message">
+      <span class="system-text">
+        <span class="user-name"></span> left
+      </span>
+    </div>
+  </template>
+
+  <template id="message-template">
+    <div class="message">
+      <div class="header">
+        <span class="username"></span>
+      </div>
+      <div class="body"></div>
+    </div>
+  </template>
+
+  <template id="message-body-template">
+    <div class="body"></div>
+  </template>
+
+  <script type="module" src="event-emitter.js"></script>
+  <script type="module" src="client.js"></script>
+  <script type="module" src="index.js"></script>
+</body>
+</html>
